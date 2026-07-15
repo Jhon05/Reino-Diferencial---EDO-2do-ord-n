@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="REINO_DIFERENCIAL_SCORM_12" version="1.0"
+  xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+  </metadata>
+  <organizations default="ORG_REINO">
+    <organization identifier="ORG_REINO">
+      <title>Reino Diferencial</title>
+      <item identifier="ITEM_REINO" identifierref="RES_REINO">
+        <title>Defensa estratégica de ecuaciones diferenciales</title>
+      </item>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="RES_REINO" type="webcontent" adlcp:scormtype="sco" href="index.html">
+      <file href=".nojekyll"/>
+      <file href="README.md"/>
+      <file href="castle_a_collapse.png"/>
+      <file href="castle_a_health.png"/>
+      <file href="castle_b_collapse.png"/>
+      <file href="castle_b_health.png"/>
+      <file href="game.js"/>
+      <file href="index.html"/>
+      <file href="orc_attack_atlas.png"/>
+      <file href="orc_death_atlas.png"/>
+      <file href="orc_walk_atlas.png"/>
+      <file href="questions.js"/>
+      <file href="scorm.js"/>
+      <file href="siege_catapult_fire.png"/>
+      <file href="siege_catapult_move.png"/>
+      <file href="siege_ram_move1.png"/>
+      <file href="siege_ram_move2.png"/>
+      <file href="styles.css"/>
+      <file href="tower_arrow_attack.png"/>
+      <file href="tower_arrow_burn.png"/>
+      <file href="tower_arrow_levels.png"/>
+      <file href="tower_cannon_attack.png"/>
+      <file href="tower_cannon_burn.png"/>
+      <file href="tower_cannon_levels.png"/>
+      <file href="tower_ice_attack.png"/>
+      <file href="tower_ice_burn.png"/>
+      <file href="tower_ice_levels.png"/>
+      <file href="tower_ray_attack.png"/>
+      <file href="tower_ray_burn.png"/>
+      <file href="tower_ray_levels.png"/>
+    </resource>
+  </resources>
+</manifest>

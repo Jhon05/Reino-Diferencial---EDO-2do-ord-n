@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Reino Diferencial 3D Orgánico - Defensa del Segundo Corte</title>
+<link rel="stylesheet" href="styles.css">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']]},svg:{fontCache:'global'},startup:{typeset:false}};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<header class="brandbar">
+  <div>
+    <h1>Reino Diferencial</h1>
+    <p>Defensa estratégica · ecuaciones diferenciales lineales de segundo orden</p>
+  </div>
+  <div class="badge">Tablero 3D fijo</div>
+</header>
+
+<main class="appShell">
+  <section id="menu" class="card menuShell menuShellCompact">
+    <div class="menuIntroCompact">
+      <span class="menuEyebrow">Configuración rápida</span>
+      <h2>Elige los temas que defenderá cada castillo</h2>
+      <p>La partida usa automáticamente el mapa 3D principal, la ubicación fija de los castillos y el ritmo normal.</p>
+    </div>
+
+    <div class="menuGrid menuGridCompact">
+      <label class="studentField">Nombre del jugador<input id="student" autocomplete="name" placeholder="Escribe tu nombre completo"></label>
+      <div class="themeSelectPanel">
+        <button id="pickThemes" type="button" class="secondaryAction">Elegir temas de los castillos</button>
+        <div id="themeSummary" class="themeSummary">Aún no has confirmado los 2 temas de los castillos.</div>
+      </div>
+    </div>
+
+    <button id="start" class="primary big startCompact">Iniciar defensa en pantalla completa</button>
+  </section>
+
+  <section id="game" class="gameShell hidden">
+    <section class="card hudBand">
+      <div class="bandLeft">
+        <div class="metric metricGrade"><small>Nota</small><strong id="grade">0.00</strong><small>/5.00</small></div>
+        <div class="metric compact metricStudent"><strong id="hStudent">—</strong></div>
+        <div class="metric compact"><small>Ola</small><strong id="wave">1/10</strong></div>
+        <div class="metric compact"><small>Total</small><strong id="total">0/120</strong></div>
+        <div class="metric compact"><small>Peq.</small><strong id="small">0/75</strong></div>
+        <div class="metric compact"><small>Gra.</small><strong id="large">0/45</strong></div>
+        <div class="metric compact"><small>Filtr.</small><strong id="leaks">0</strong></div>
+        <div class="metric compact"><small>Preg.</small><strong id="qs">0</strong></div>
+      </div>
+      <div class="bandRight">
+        <label class="towerSelect"><small>Torre</small><select id="towerKind">
+          <option value="arrow">Flecha rápida</option>
+          <option value="cannon">Cañón de área</option>
+          <option value="ice">Hielo / ralentiza</option>
+          <option value="ray">Rayo de largo alcance</option>
+        </select></label>
+        <button id="pause">Pausar</button>
+        <button id="fullscreen">Pantalla completa</button>
+        <button id="finish" class="danger">Finalizar</button>
+      </div>
+    </section>
+
+    <section class="card fieldWrap">
+      <canvas id="canvas"></canvas>
+      <div id="tip" class="tipOverlay" aria-hidden="true"></div>
+      <div id="log" class="logOverlay" aria-hidden="true"></div>
+    </section>
+  </section>
+</main>
+
+
+<div id="themeModal" class="modal hidden">
+  <div class="themeWindow">
+    <div class="themeWindowHead">
+      <div>
+        <span class="menuEyebrow">Temas de los castillos</span>
+        <h2>Selecciona exactamente 2 temas</h2>
+        <p>Los dos temas elegidos se usarán para Castillo A y Castillo B en el orden en que los selecciones.</p>
+      </div>
+    </div>
+    <div id="themePicker" class="themePicker" aria-label="Selección de temas"></div>
+    <div class="themeWindowActions">
+      <button id="cancelThemes">Cancelar</button>
+      <button id="saveThemes" class="primary">Guardar temas</button>
+    </div>
+  </div>
+</div>
+
+<div id="qModal" class="modal hidden">
+  <div class="qbox">
+    <div class="qtop">
+      <div>
+        <span id="qTheme" class="pill"></span>
+        <h2 id="qTitle"></h2>
+      </div>
+      <b id="qDif"></b>
+    </div>
+    <div id="qText" class="qtext"></div>
+    <div id="qOptions" class="opts"></div>
+    <div id="qFeed" class="feed hidden"></div>
+    <div id="qActions" class="qActions hidden">
+      <button id="qContinue" class="primary">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<div id="rModal" class="modal reportModal hidden">
+  <div class="reportbox">
+    <div class="reportModalHead">
+      <div><b>Reino Diferencial</b><span>Informe final pedagógico y estratégico</span></div>
+      <div class="buttons two reportActions">
+        <button id="download" class="primary">Descargar informe HTML</button>
+        <button id="again">Nueva partida</button>
+      </div>
+    </div>
+    <div id="report" class="reportViewport"></div>
+  </div>
+</div>
+
+<script src="scorm.js"></script>
+<script src="questions.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
