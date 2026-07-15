@@ -1,7 +1,7 @@
 (() => {
   const $ = id => document.getElementById(id);
   const el = {
-    menu: $('menu'), game: $('game'), student: $('student'), pickThemes: $('pickThemes'), themeSummary: $('themeSummary'), themeModal: $('themeModal'), themePicker: $('themePicker'), saveThemes: $('saveThemes'), cancelThemes: $('cancelThemes'), castleA: $('castleA'), castleB: $('castleB'), mapMode: $('mapMode'), layoutMode: $('layoutMode'), pace: $('pace'), start: $('start'),
+    menu: $('menu'), game: $('game'), student: $('student'), pickThemes: $('pickThemes'), themeSummary: $('themeSummary'), themeModal: $('themeModal'), themePicker: $('themePicker'), themeSelectionStatus: $('themeSelectionStatus'), saveThemes: $('saveThemes'), clearThemes: $('clearThemes'), cancelThemes: $('cancelThemes'), castleA: $('castleA'), castleB: $('castleB'), mapMode: $('mapMode'), layoutMode: $('layoutMode'), pace: $('pace'), start: $('start'),
     canvas: $('canvas'), grade: $('grade'), hStudent: $('hStudent'), wave: $('wave'), total: $('total'), small: $('small'), large: $('large'), leaks: $('leaks'), qs: $('qs'), castleInfo: $('castleInfo'), towerKind: $('towerKind'),
     pause: $('pause'), finish: $('finish'), fullscreen: $('fullscreen'), tip: $('tip'), log: $('log'),
     qModal: $('qModal'), qTheme: $('qTheme'), qTitle: $('qTitle'), qDif: $('qDif'), qText: $('qText'), qOptions: $('qOptions'), qFeed: $('qFeed'), qActions: $('qActions'), qContinue: $('qContinue'),
@@ -242,12 +242,13 @@
 
   function renderThemePicker() {
     if (!el.themePicker) return;
-    const selected = new Set(S.themeDraft || []);
+    const draft = Array.isArray(S.themeDraft) ? S.themeDraft : [];
     el.themePicker.innerHTML = THEMES.map(theme => {
-      const on = selected.has(theme.id);
-      const disabled = !on && selected.size >= 2;
-      return `<button type="button" class="themeCard${on ? ' selected' : ''}${disabled ? ' disabled' : ''}" data-theme-id="${theme.id}" aria-pressed="${on ? 'true' : 'false'}">
+      const order = draft.indexOf(theme.id);
+      const on = order >= 0;
+      return `<button type="button" class="themeCard${on ? ' selected' : ''}" data-theme-id="${theme.id}" aria-pressed="${on ? 'true' : 'false'}">
         <span class="themeCheck">✓</span>
+        ${on ? `<span class="themeOrder">${order === 0 ? 'A' : 'B'}</span>` : ''}
         <span class="themeName">${safe(theme.castleName)}</span>
         <span class="themeDesc">${safe(theme.label)}</span>
       </button>`;
@@ -255,16 +256,42 @@
     [...el.themePicker.querySelectorAll('.themeCard')].forEach(btn => {
       btn.onclick = () => toggleThemeSelection(btn.dataset.themeId);
     });
+    updateThemeSelectionStatus();
+  }
+
+  function updateThemeSelectionStatus() {
+    const draft = Array.isArray(S.themeDraft) ? S.themeDraft : [];
+    if (el.saveThemes) el.saveThemes.disabled = draft.length !== 2;
+    if (!el.themeSelectionStatus) return;
+    const names = draft.map(themeById).filter(Boolean);
+    el.themeSelectionStatus.classList.toggle('ready', draft.length === 2);
+    if (!draft.length) {
+      el.themeSelectionStatus.textContent = '0 de 2 temas seleccionados. Elige un tema para el Castillo A y otro para el Castillo B.';
+    } else if (draft.length === 1) {
+      el.themeSelectionStatus.innerHTML = `<b>Castillo A:</b> ${safe(names[0]?.castleName || 'Tema 1')} · Falta elegir el tema del Castillo B.`;
+    } else {
+      el.themeSelectionStatus.innerHTML = `<b>Castillo A:</b> ${safe(names[0]?.castleName || 'Tema 1')} &nbsp;·&nbsp; <b>Castillo B:</b> ${safe(names[1]?.castleName || 'Tema 2')}`;
+    }
   }
 
   function toggleThemeSelection(id) {
-    const selected = new Set(S.themeDraft || []);
-    if (selected.has(id)) selected.delete(id);
-    else {
-      if (selected.size >= 2) return;
-      selected.add(id);
+    const draft = Array.isArray(S.themeDraft) ? [...S.themeDraft] : [];
+    const currentIndex = draft.indexOf(id);
+    if (currentIndex >= 0) {
+      draft.splice(currentIndex, 1);
+    } else if (draft.length < 2) {
+      draft.push(id);
+    } else {
+      // Cambio directo: el tercer tema reemplaza al más antiguo (Castillo A).
+      draft.shift();
+      draft.push(id);
     }
-    S.themeDraft = [...selected];
+    S.themeDraft = draft;
+    renderThemePicker();
+  }
+
+  function clearThemeSelection() {
+    S.themeDraft = [];
     renderThemePicker();
   }
 
@@ -609,7 +636,7 @@
       smallSpawned: 0, largeSpawned: 0, smallKilled: 0, largeKilled: 0, leaks: 0,
       questions: 0, correct: 0, wrong: 0, history: [], reportHTML: '', selectedTower: null,
       startedAt: new Date().toLocaleString('es-CO'), endedAt: '', startedMs: Date.now(), endedMs: 0, questionStartedMs: 0,
-      towersBuilt: 0, towersLost: 0, upgradesCompleted: 0, selectedThemes: [], themeDraft: [], castleHits: 0, castlePenaltyPoints: 0, castlesHalfPenaltyApplied: false, gradeMultiplier: 1, formationCounts: { A1: 0, A2: 0, B1: 0, B2: 0 }, laneCycle: { A: 0, B: 0 }
+      towersBuilt: 0, towersLost: 0, upgradesCompleted: 0, castleHits: 0, castlePenaltyPoints: 0, castlesHalfPenaltyApplied: false, gradeMultiplier: 1, formationCounts: { A1: 0, A2: 0, B1: 0, B2: 0 }, laneCycle: { A: 0, B: 0 }
     });
     S.castles = [
       { id: 'A', theme: S.themeA, x: 0, y: 0, life: 100, collapseTime: 0, collapsed: false, atk: 0, rate: 0.88, range: 220, dmg: 18, arrowCount: 2 },
@@ -3149,6 +3176,7 @@
   el.start.onclick = start;
   el.pickThemes?.addEventListener('click', openThemeModal);
   el.saveThemes?.addEventListener('click', saveThemeSelection);
+  el.clearThemes?.addEventListener('click', clearThemeSelection);
   el.cancelThemes?.addEventListener('click', closeThemeModal);
   el.pause.onclick = () => {
     S.paused = !S.paused;

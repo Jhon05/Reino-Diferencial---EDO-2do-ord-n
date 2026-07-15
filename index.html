@@ -78,13 +78,15 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']]},svg:{fontCache:'globa
       <div>
         <span class="menuEyebrow">Temas de los castillos</span>
         <h2>Selecciona exactamente 2 temas</h2>
-        <p>Los dos temas elegidos se usarán para Castillo A y Castillo B en el orden en que los selecciones.</p>
+        <p>Puedes pulsar cualquier tema para cambiarlo. Si ya hay dos seleccionados, al elegir un tercero se reemplaza automáticamente el tema más antiguo.</p>
       </div>
     </div>
+    <div id="themeSelectionStatus" class="themeSelectionStatus" aria-live="polite"></div>
     <div id="themePicker" class="themePicker" aria-label="Selección de temas"></div>
     <div class="themeWindowActions">
-      <button id="cancelThemes">Cancelar</button>
-      <button id="saveThemes" class="primary">Guardar temas</button>
+      <button id="clearThemes" type="button">Limpiar selección</button>
+      <button id="cancelThemes" type="button">Cancelar</button>
+      <button id="saveThemes" type="button" class="primary">Guardar temas</button>
     </div>
   </div>
 </div>

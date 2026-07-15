@@ -140,3 +140,10 @@ body:not(.game-active) .appShell{min-height:0;display:grid;place-items:center;pa
 
 .themeWindow{width:min(1060px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#12301d,#07190f);border:1px solid rgba(255,228,145,.20);border-radius:30px;padding:1.3rem;box-shadow:0 30px 90px rgba(0,0,0,.55)}
 .themeWindowHead{display:grid;gap:8px;margin-bottom:1rem}.themeWindowHead h2{margin:0;color:#ffe69b}.themeWindowHead p{margin:0;color:#c7d7e2;line-height:1.5}.themeWindowActions{display:flex;justify-content:flex-end;gap:.75rem;margin-top:1rem;flex-wrap:wrap}
+
+.themeSelectionStatus{margin:0 0 12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(119,217,255,.26);background:rgba(12,42,58,.34);color:#dff6ff;font-weight:800;line-height:1.45}
+.themeSelectionStatus.ready{border-color:rgba(57,217,138,.45);background:rgba(22,80,48,.34);color:#dcffeb}
+.themeOrder{position:absolute;right:14px;top:12px;min-width:34px;height:34px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:#ef4054;color:#fff;border:2px solid #ffe3e7;font-weight:950;font-size:.82rem;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.themeCard{padding-right:58px}
+.themeCard:not(.selected):hover .themeCheck{border-color:rgba(247,201,72,.72);background:rgba(247,201,72,.12);color:#ffe69b}
+.themeWindowActions button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.45)}
